@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Perguntas Criadas</h1>
+<form method="get" class="row" style="align-items:flex-end;">
+  <div style="flex:1;">
+    <label for="perigo_id">Filtrar por categoria</label>
+    <select name="perigo_id" id="perigo_id">
+      <option value="">Todas</option>
+      {% for perigo in perigos %}
+        <option value="{{ perigo.id }}" {% if selected_perigo_id == perigo.id %}selected{% endif %}>{{ perigo.titulo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <button class="btn btn-secondary" type="submit">Aplicar Filtro</button>
+    <a class="btn btn-ghost" href="{{ url_for('admin_list_perguntas') }}">Limpar</a>
+  </div>
+</form>
+
+<div style="margin: 10px 0 16px;"><a class="btn btn-primary" href="{{ url_for('admin_criar_pergunta_step1') }}">+ Nova Pergunta</a></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Categoria</th>
+      <th>Pergunta</th>
+      <th>Qtd. Opções</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for pergunta, qtd in perguntas_with_counts %}
+      <tr>
+        <td>{{ pergunta.perigo.titulo }}</td>
+        <td>{{ pergunta.texto|truncate(100, True) }}</td>
+        <td>{{ qtd }}</td>
+        <td>
+          <div class="actions">
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('admin_editar_pergunta', pergunta_id=pergunta.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('admin_excluir_pergunta', pergunta_id=pergunta.id) }}" onsubmit="return confirm('Excluir esta pergunta e suas opções?');">
+              <button class="btn btn-danger btn-sm" type="submit">Excluir</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">Nenhuma pergunta cadastrada.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
