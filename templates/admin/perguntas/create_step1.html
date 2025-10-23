@@ -1,0 +1,28 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Cadastro de Pergunta — Passo 1</h1>
+<form method="post">
+  <div class="row">
+    <div style="flex:1;">
+      <label for="perigo_titulo">Título do perigo/categoria</label>
+      <input type="text" id="perigo_titulo" name="perigo_titulo" placeholder="Ex.: Postura, Esforço físico, Ruído" value="{{ perigo_titulo or '' }}" required />
+    </div>
+    <div style="width:200px;">
+      <label for="num_opcoes">Número de opções</label>
+      <input type="number" id="num_opcoes" name="num_opcoes" min="1" step="1" value="{{ num_opcoes or 3 }}" required />
+    </div>
+  </div>
+  <div class="row">
+    <div style="flex:1;">
+      <label for="texto">Texto da pergunta</label>
+      <textarea id="texto" name="texto" placeholder="Ex.: O colaborador realiza movimentos repetitivos com os braços?" required>{{ texto or '' }}</textarea>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <button class="btn btn-primary" type="submit">Avançar</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin_list_perguntas') }}">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

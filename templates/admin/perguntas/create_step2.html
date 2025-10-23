@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1>Cadastro de Pergunta — Passo 2</h1>
+<p><strong>Categoria:</strong> {{ perigo_titulo }}<br>
+<strong>Pergunta:</strong> {{ pergunta_texto }}</p>
+
+<form method="post" id="form-create-opcoes">
+  <div data-option-list data-mode="create">
+    <div class="options-toolbar">
+      <div><strong>Definir opções</strong></div>
+      <div>
+        <button class="btn btn-secondary btn-sm" data-add-option type="button">+ Adicionar opção</button>
+      </div>
+    </div>
+    <div class="options">
+      {% for _ in opcoes %}
+      <div class="option-row" draggable="true">
+        <span class="drag-handle" title="Arraste para reordenar">⇅</span>
+        <input type="text" name="opcao_{{ loop.index0 }}" placeholder="Texto da opção" required />
+        <button class="btn btn-danger btn-sm" type="button" data-remove-option>Remover</button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <button class="btn btn-primary" type="submit">Salvar Pergunta</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin_criar_pergunta_step1') }}">Voltar</a>
+    </div>
+  </div>
+</form>
+
+<script>
+  // Ensure correct naming before submit
+  document.getElementById('form-create-opcoes').addEventListener('submit', function(){
+    if (window.OptionList) { window.OptionList.reindexAll(); }
+  });
+</script>
+{% endblock %}
