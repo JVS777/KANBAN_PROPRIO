@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Editar Pergunta — ERGOPRO_NI{% endblock %}
+{% block content %}
+<h2>Editar Pergunta</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Título do perigo/categoria</label>
+    <input class="form-control" type="text" name="categoria" value="{{ pergunta.perigo.titulo if pergunta.perigo else '' }}" />
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Texto da pergunta</label>
+    <textarea class="form-control" name="texto" rows="2" required>{{ pergunta.texto }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Definir opções da pergunta</label>
+    <div id="lista-opcoes">
+      {% for opcao in pergunta.opcoes %}
+      <div class="input-group mb-2 opcao-item">
+        <span class="input-group-text cursor-grab" title="Arraste para ordenar">↕</span>
+        <input type="hidden" name="opcao_id" value="{{ opcao.id }}">
+        <input type="text" class="form-control" name="opcao_texto" value="{{ opcao.texto }}" required>
+        <button class="btn btn-outline-danger" type="button" aria-label="Remover" onclick="this.closest('.opcao-item').remove()">Remover</button>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="mt-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-add-opcao">Adicionar opção</button>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button type="submit" class="btn btn-success">Salvar Alterações</button>
+    <a href="{{ url_for('admin.listar_perguntas') }}" class="btn btn-link">Voltar</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+(function() {
+  const lista = document.getElementById('lista-opcoes');
+  const btnAdd = document.getElementById('btn-add-opcao');
+
+  function criarItem(valor='') {
+    const div = document.createElement('div');
+    div.className = 'input-group mb-2 opcao-item';
+    div.innerHTML = `
+      <span class="input-group-text cursor-grab" title="Arraste para ordenar">↕</span>
+      <input type="hidden" name="opcao_id" value="">
+      <input type="text" class="form-control" name="opcao_texto" value="${valor}" required>
+      <button class="btn btn-outline-danger" type="button" aria-label="Remover">Remover</button>
+    `;
+    div.querySelector('button').addEventListener('click', () => div.remove());
+    return div;
+  }
+
+  new Sortable(lista, { animation: 150, handle: '.input-group-text', ghostClass: 'sortable-placeholder' });
+
+  btnAdd.addEventListener('click', () => {
+    lista.appendChild(criarItem());
+  });
+})();
+</script>
+{% endblock %}
